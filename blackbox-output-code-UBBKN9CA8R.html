@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuliaSoft - Aplikasi Kasir Terlengkap #1 Indonesia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Logo AuliaSoft */
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .logo::before {
+            content: "A";
+            font-size: 3.5rem;
+            font-weight: 800;
+            position: absolute;
+        }
+
+        .logo::after {
+            content: "uliaSoft";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #667eea;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #2d3748;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s;
+            border-top: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0;">
+                A
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#testimoni" onclick="openTestimoni()">Testimoni</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="https://wa.me/6281234567890?text=Saya%20ingin%20demo%20AuliaSoft" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Demo Gratis
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Aplikasi Kasir AuliaSoft</h1>
+            <p>Solusi lengkap untuk bisnis Anda. Kelola penjualan, stok, pelanggan, dan laporan keuangan dengan mudah dan cepat.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/6281234567890?text=Saya%20ingin%20demo%20AuliaSoft" class="cta-button" style="background: #25D366; padding: 15px 40px; font-size: 1.1rem;">
+                    <i class="fab fa-whatsapp"></i> Mulai Demo Gratis
+                </a>
+                <a href="#features" class="cta-button" style="background: transparent; border: 2px solid white;">
+                    Lihat Fitur Lengkap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Besar -->
+    <div style="text-align: center; padding: 2rem 0;">
+        <div class="logo">AuliaSoft</div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title fade-in">12 Fitur Unggulan AuliaSoft</h2>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h3>Transaksi Cepat</h3>
+                    <p>Ringkasan transaksi super cepat dengan scan barcode, pencarian produk otomatis, dan pembayaran multi-metode.</p>
+                    <small><strong>Use Case:</strong> Cocok untuk toko retail dengan traffic tinggi</small>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <h3>Manajemen Stok Real-time</h3>
+                    <p>Monitor stok secara real-time, auto reorder point, dan notifikasi stok minimum otomatis.</p>
+                    <small><strong>Use Case:</strong> Minimarket & grosir yang butuh kontrol stok ketat</small>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Laporan Lengkap</h3>
+                    <p>100+ jenis laporan penjualan, keuangan, stok, dan customer analytics dalam 1 klik.</p>
+                    <small><strong>Use Case:</strong> Owner bisnis untuk analisis performa harian</small>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Manajemen Pelanggan</h3>
+                    <p>Database pelanggan lengkap dengan riwayat transaksi, poin reward, dan segmentasi VIP.</p>
+                    <small><strong>Use Case:</strong> Bisnis F&B dengan program loyalitas</small>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Aplikasi Mobile</h3>
+                    <p>Akses kasir dari HP Android/iOS, sinkronisasi cloud, dan monitoring dimana saja.</p>
+                    <small><strong>Use Case:</strong> Pemilik yang sering mobile/outlet bergerak</small>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Integrasi Payment Gateway</h3>
+                    <p>Terima pembayaran QRIS, kartu kredit, e-wallet, dan transfer bank otomatis.</p>
+                    <small><strong>Use Case:</strong> Modern retail & cafe kekinian</small>
+                </div>
+
+                <!-- Feature 7 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3>Struk Custom & Digital</h3>
+                    <p>Desain struk custom, kirim via WhatsApp, dan invoice digital profesional.</p>
+                    <small><strong>Use Case:</strong> Bisnis profesional yang butuh branding</small>
+                </div>
+
+                <!-- Feature 8 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Multi Outlet</h3>
+                    <p>Kelola multiple cabang dari 1 dashboard pusat dengan konsolidasi data real-time.</p>
+                    <small><strong>Use Case:</strong> Franchise & chain store</small>
+                </div>
+
+                <!-- Feature 9 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Backup & Keamanan</h3>
+                    <p>Auto backup cloud harian, enkripsi data, dan akses role-based untuk karyawan.</p>
+                    <small><strong>Use Case:</strong> Semua bisnis yang butuh data aman</small>
+                </div>
+
+                <!-- Feature 10 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Promo & Diskon</h3>
+                    <p>Buat promo buy 1 get 1, diskon member, voucher, dan flash sale otomatis.</p>
+                    <small><strong>Use Case:</strong> Retail yang sering campaign marketing</small>
+                </div>
+
+                <!-- Feature 11 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Dashboard Analytics</h3>
+                    <p>Visualisasi data interaktif dengan chart, KPI, dan trend penjualan realtime.</p>
+                    <small><strong>Use Case:</strong> Manager yang butuh insight cepat</small>
+                </div>
+
+                <!-- Feature 12 -->
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Tim support profesional via WA/Telegram/Call, training gratis, dan update rutin.</p>
+                    <small><strong>Use Case:</strong> Semua pengguna baru & existing</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimoni" class="testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">Testimoni Pelanggan</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"AuliaSoft mengubah cara kami berjualan. Stok selalu akurat dan laporan penjualan sangat membantu!"</p>
+                    <strong>- Pak Budi, Owner Minimarket Sumber Rejeki</strong>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Integrasi pembayaran digitalnya mantap! Pelanggan senang bayar pakai QRIS."</p>
+                    <strong>- Mbak Sari, Owner Kedai Makan Sedap</strong>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Multi outlet fiturnya sangat membantu. Bisa monitor semua cabang dari 1 HP!"</p>
+                    <strong>- Mas Andi, Owner Roti Unggul Chain</strong>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://www.auliasoft.com/testimoni" target="_blank" class="cta-button" style="background: #667eea; padding: 15px 40px; font-size: 1.1rem;">
+                    <i class="fas fa-comments"></i> Lihat Semua Testimoni
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Siap Tingkatkan Omset Bisnis Anda?</h2>
+            <p>Dapatkan demo gratis dan rasakan kemudahan AuliaSoft sekarang juga!</p>
+            <a href="https://wa.me/6281234567890?text=Saya%20ingin%20demo%20AuliaSoft" class="cta-button" style="background: white; color: #ff6b6b; padding: 18px 50px; font-size: 1.2rem; font-weight: 700;">
+                <i class="fab fa-whatsapp"></i> Dapatkan Demo Gratis Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AuliaSoft</h3>
+                    <p>Aplikasi kasir #1 Indonesia untuk semua jenis bisnis. Mudah, cepat, dan terpercaya.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Fitur Populer</h3>
+                    <p>Transaksi Cepat | Manajemen Stok | Laporan Lengkap | Multi Outlet</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-whatsapp"></i> WA: 0812-3456-7890<br>
+                    <i class="fas fa-envelope"></i> support@auliasoft.com</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #4a5568;">
+                <p>&copy; 2024 AuliaSoft. All rights reserved. Made with ❤️ for UMKM Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Testimoni modal
+        function openTestimoni() {
+            window.open('https://www.auliasoft.com/testimoni', '_blank');
+        }
+
+        // WhatsApp click tracking
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', function() {
+                gtag('event', 'whatsapp_click', {
+                    'event_category': 'conversion',
+                    'event_label': 'demo_request'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
